@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - run: actionlint
+      - run: uvx --from yamllint==1.38.0 yamllint --strict .
+
+  # Every spec must match the schema, and ids must be unique.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - run: >-
+          uvx --from check-jsonschema==0.40.0 check-jsonschema
+          --schemafile schema/target.schema.json targets/*/*.yaml
+      - run: uv run --no-project --with pyyaml==6.0.4 python scripts/check_targets.py
