@@ -4,7 +4,7 @@ Versioned destination specs for [ORC](https://github.com/layerai/orc): what each
 network, store or channel accepts. The `orc` CLI fetches a pinned version of this repository and
 records it in `orc.lock`; plugins can add or override specs for their own destinations.
 
-> Status: early and private. The engine does not read these files yet, and **no spec here is
+> Status: early. The engine does not read these files yet, and **no spec here is
 > verified**. Every file says `verified: false` until someone checks it against the destination's
 > current documentation and records the source.
 
