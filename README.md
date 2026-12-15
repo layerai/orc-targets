@@ -42,3 +42,13 @@ verified: false
 3. Set `verified: true`.
 
 Specs change often. A verified spec older than six months should be checked again.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Every commit needs a DCO sign-off (`git commit -s`), and
+everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately, as
+[SECURITY.md](SECURITY.md) describes.
+
+## License
+
+[Apache License 2.0](LICENSE). Copyright 2026 Layer AI, Inc.
