@@ -1,6 +1,6 @@
 """Checks what the schema cannot: target ids are unique across files, each
-file lives under targets/<directory>/, and every file there is a .yaml spec
-(anything else would be skipped by the schema check)."""
+file lives under targets/<directory>/, and every file there is a visible .yaml
+spec (the schema check's glob skips anything else)."""
 
 import pathlib
 import sys
@@ -14,8 +14,13 @@ def main() -> int:
     errors: list[str] = []
     seen: dict[str, pathlib.Path] = {}
 
-    for path in sorted(p for p in ROOT.rglob("*") if p.is_file() and p.suffix != ".yaml"):
-        errors.append(f"{path.relative_to(ROOT.parent)}: only .yaml files belong under targets/")
+    for path in sorted(p for p in ROOT.rglob("*") if p.is_file()):
+        rel = path.relative_to(ROOT.parent)
+
+        if path.suffix != ".yaml":
+            errors.append(f"{rel}: only .yaml files belong under targets/")
+        elif any(part.startswith(".") for part in path.relative_to(ROOT).parts):
+            errors.append(f"{rel}: hidden files and directories are not allowed under targets/")
 
     files = sorted(ROOT.rglob("*.yaml"))
     if not files:
