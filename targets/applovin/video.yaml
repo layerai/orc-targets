@@ -1,0 +1,7 @@
+version: orc-targets/v1
+id: applovin.video
+network: applovin
+placement: Video
+media: [video]
+aspect_ratios: ["9:16", "16:9"]
+verified: false

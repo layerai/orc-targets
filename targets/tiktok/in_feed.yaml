@@ -1,0 +1,8 @@
+version: orc-targets/v1
+id: tiktok.in_feed
+network: tiktok
+placement: In-Feed
+media: [video]
+aspect_ratios: ["9:16"]
+size: [1080, 1920]
+verified: false
