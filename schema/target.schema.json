@@ -11,7 +11,7 @@
     "id": {
       "description": "The target id deliverables use, network.placement.",
       "type": "string",
-      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_.]*$"
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
     },
     "network": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
     "placement": { "type": "string", "minLength": 1 },

@@ -1,5 +1,6 @@
-"""Checks what the schema cannot: target ids are unique across files, and each
-file lives under targets/<directory>/."""
+"""Checks what the schema cannot: target ids are unique across files, each
+file lives under targets/<directory>/, and every file there is a .yaml spec
+(anything else would be skipped by the schema check)."""
 
 import pathlib
 import sys
@@ -12,6 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "targets"
 def main() -> int:
     errors: list[str] = []
     seen: dict[str, pathlib.Path] = {}
+
+    for path in sorted(p for p in ROOT.rglob("*") if p.is_file() and p.suffix != ".yaml"):
+        errors.append(f"{path.relative_to(ROOT.parent)}: only .yaml files belong under targets/")
 
     files = sorted(ROOT.rglob("*.yaml"))
     if not files:
