@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/layerai/orc-targets/blob/main/schema/target.schema.json",
+  "title": "ORC target spec",
+  "description": "What one placement on one destination accepts.",
+  "type": "object",
+  "required": ["version", "id", "network", "placement", "media", "verified"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "orc-targets/v1" },
+    "id": {
+      "description": "The target id deliverables use, network.placement.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_.]*$"
+    },
+    "network": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "placement": { "type": "string", "minLength": 1 },
+    "media": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["image", "video", "audio", "playable", "model"] }
+    },
+    "aspect_ratios": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[0-9]+:[0-9]+$" }
+    },
+    "size": {
+      "description": "Recommended width and height in pixels.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "integer", "minimum": 1 }
+    },
+    "duration": {
+      "description": "Accepted length in seconds.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": { "type": "number", "minimum": 0 },
+        "max": { "type": "number", "minimum": 0 }
+      }
+    },
+    "max_bytes": { "type": "integer", "minimum": 1 },
+    "safe_zone": {
+      "description": "Insets that UI overlays cover, as fractions of the frame.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "top": { "$ref": "#/$defs/fraction" },
+        "bottom": { "$ref": "#/$defs/fraction" },
+        "left": { "$ref": "#/$defs/fraction" },
+        "right": { "$ref": "#/$defs/fraction" }
+      }
+    },
+    "text": {
+      "description": "Text fields and their limits in characters.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "hard": { "description": "Longer text is rejected.", "type": "integer", "minimum": 1 },
+          "truncates": { "description": "Longer text is cut behind \"See more\".", "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "verified": { "type": "boolean" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "checked"],
+        "additionalProperties": false,
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "checked": { "description": "The date the page was checked, as a quoted YYYY-MM-DD string.", "type": "string", "format": "date" }
+        }
+      }
+    }
+  },
+  "if": { "properties": { "verified": { "const": true } } },
+  "then": { "required": ["sources"], "properties": { "sources": { "minItems": 1 } } },
+  "$defs": {
+    "fraction": { "type": "number", "minimum": 0, "maximum": 1 }
+  }
+}
