@@ -55,14 +55,15 @@
       }
     },
     "text": {
-      "description": "Text fields and their limits in characters.",
+      "description": "Text fields and their limits in characters. Targets share field names: primary_text, headline, description, display_name.",
       "type": "object",
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "hard": { "description": "Longer text is rejected.", "type": "integer", "minimum": 1 },
-          "truncates": { "description": "Longer text is cut behind \"See more\".", "type": "integer", "minimum": 1 }
+          "truncates": { "description": "Longer text is cut behind \"See more\".", "type": "integer", "minimum": 1 },
+          "full_width": { "description": "What a full-width character (Chinese, Japanese, Korean) counts as; 1 when absent.", "type": "integer", "minimum": 1 }
         }
       }
     },
