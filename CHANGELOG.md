@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/layerai/orc-targets/compare/v0.1.0...v0.2.0) (2026-12-16)
+
+
+### Features
+
+* text limits and verified specs for Meta Reels, TikTok and AppLovin ([#4](https://github.com/layerai/orc-targets/issues/4)) ([5bdc1df](https://github.com/layerai/orc-targets/commit/5bdc1df677a3f21d00981f2a9c7c8ed33fb0644d))
+
 ## 0.1.0 (2026-12-16)
 
 
