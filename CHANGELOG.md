@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/layerai/orc-targets/compare/v0.3.0...v0.4.0) (2026-12-16)
+
+
+### Features
+
+* make ios.promo the App Store's Universal creative asset, verified ([#9](https://github.com/layerai/orc-targets/issues/9)) ([73816a3](https://github.com/layerai/orc-targets/commit/73816a3d1d8149aa116e93f566220c08d204c40d))
+
 ## [0.3.0](https://github.com/layerai/orc-targets/compare/v0.2.0...v0.3.0) (2026-12-16)
 
 
