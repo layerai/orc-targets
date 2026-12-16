@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/layerai/orc-targets/compare/v0.2.0...v0.3.0) (2026-12-16)
+
+
+### Features
+
+* verify the Google Play feature graphic spec ([#6](https://github.com/layerai/orc-targets/issues/6)) ([81a80b7](https://github.com/layerai/orc-targets/commit/81a80b7523d9ba9e9932d273cb91bf7f9007492f))
+
 ## [0.2.0](https://github.com/layerai/orc-targets/compare/v0.1.0...v0.2.0) (2026-12-16)
 
 
