@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/layerai/orc-targets/compare/v0.4.0...v0.5.0) (2026-12-21)
+
+
+### Features
+
+* add store listing, adaptive icon, Meta feed and stories, and YouTube in-stream specs ([#11](https://github.com/layerai/orc-targets/issues/11)) ([880423b](https://github.com/layerai/orc-targets/commit/880423b697fd7a37a41a440848e8d97b29d8d9f0))
+
 ## [0.4.0](https://github.com/layerai/orc-targets/compare/v0.3.0...v0.4.0) (2026-12-16)
 
 
